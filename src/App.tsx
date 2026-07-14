@@ -322,13 +322,17 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
           </ul>
 
           <div className="navbar-actions">
-            <input
-              type="checkbox"
-              className="theme-toggle"
-              onChange={toggleTheme}
-              checked={theme === 'light'}
+            <button
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
               aria-label="تغییر تم"
-            />
+            >
+              {theme === 'dark' ? (
+                <i className="fas fa-sun" />
+              ) : (
+                <i className="fas fa-moon" />
+              )}
+            </button>
             <button
               className={`mobile-menu-btn ${menuOpen ? 'open' : ''}`}
               onClick={() => setMenuOpen(!menuOpen)}
@@ -387,63 +391,97 @@ function Hero() {
         ))}
       </div>
 
-      <div className="container hero-content" style={{ width: '100%' }}>
-        <div className="hero-badge">
-          <i className="fas fa-star" /> مرکز تخصصی علوم قرآنی
+      <div className="container hero-layout">
+        <div className="hero-content">
+          <div className="hero-badge">
+            <i className="fas fa-star" /> مرکز تخصصی علوم قرآنی
+          </div>
+
+          <h1 className="hero-title">
+            <span className="highlight">دارالقرآن</span>
+            <br />
+            حاج ملا علی عقیلی
+          </h1>
+
+          <p className="hero-subtitle">
+            مرکزی برای یادگیری، حفظ و تدبر در کلام الله مجید — جایی که دانش قرآنی با معنویت درهم می‌آمیزد
+          </p>
+
+          <p className="hero-verse">
+            ﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾
+          </p>
+          <span className="hero-verse-ref">— سوره المزمل، آیه ۴</span>
+
+          <div className="hero-cta">
+            <a
+              href="#registration"
+              className="btn btn-primary btn-lg"
+              onClick={e => { e.preventDefault(); document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' }); }}
+            >
+              <i className="fas fa-pen-to-square" /> ثبت‌نام دوره‌ها
+            </a>
+            <a
+              href="#contact"
+              className="btn btn-secondary btn-lg"
+              onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+            >
+              <i className="fas fa-phone" /> تماس با ما
+            </a>
+            <a
+              href="https://wa.me/989000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-warm btn-lg"
+            >
+              <i className="fab fa-whatsapp" /> واتس‌اپ
+            </a>
+          </div>
+
+          <div className="hero-stats">
+            {[
+              { num: '+۱۵', label: 'سال تجربه' },
+              { num: '+۲۰۰۰', label: 'فارغ‌التحصیل' },
+              { num: '+۳۰', label: 'دوره فعال' },
+              { num: '۱۲', label: 'استاد متخصص' },
+            ].map((s, i) => (
+              <div key={i} className="hero-stat">
+                <span className="hero-stat-number">{s.num}</span>
+                <span className="hero-stat-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <h1 className="hero-title">
-          <span className="highlight">دارالقرآن</span>
-          <br />
-          حاج ملا علی عقیلی
-        </h1>
+        <div className="hero-image-wrap">
+          <div className="hero-image-decorations">
+            <div className="hero-decoration hero-decoration-1" />
+            <div className="hero-decoration hero-decoration-2" />
+            <div className="hero-decoration hero-decoration-3" />
+          </div>
+          
+          <div className="hero-image-container">
+            <img 
+              src="/images/quran-child.png" 
+              alt="کودک قرآن‌خوان" 
+              className="hero-image"
+            />
+            <div className="hero-image-glow" />
+          </div>
 
-        <p className="hero-subtitle">
-          مرکزی برای یادگیری، حفظ و تدبر در کلام الله مجید — جایی که دانش قرآنی با معنویت درهم می‌آمیزد
-        </p>
-
-        <p className="hero-verse">
-          ﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾
-        </p>
-        <span className="hero-verse-ref">— سوره المزمل، آیه ۴</span>
-
-        <div className="hero-cta">
-          <a
-            href="#registration"
-            className="btn btn-primary btn-lg"
-            onClick={e => { e.preventDefault(); document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' }); }}
-          >
-            <i className="fas fa-pen-to-square" /> ثبت‌نام دوره‌ها
-          </a>
-          <a
-            href="#contact"
-            className="btn btn-secondary btn-lg"
-            onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-          >
-            <i className="fas fa-phone" /> تماس با ما
-          </a>
-          <a
-            href="https://wa.me/989000000000"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-warm btn-lg"
-          >
-            <i className="fab fa-whatsapp" /> واتس‌اپ
-          </a>
-        </div>
-
-        <div className="hero-stats">
-          {[
-            { num: '+۱۵', label: 'سال تجربه' },
-            { num: '+۲۰۰۰', label: 'فارغ‌التحصیل' },
-            { num: '+۳۰', label: 'دوره فعال' },
-            { num: '۱۲', label: 'استاد متخصص' },
-          ].map((s, i) => (
-            <div key={i} className="hero-stat">
-              <span className="hero-stat-number">{s.num}</span>
-              <span className="hero-stat-label">{s.label}</span>
-            </div>
-          ))}
+          <div className="hero-floating-badge hero-floating-badge-1">
+            <i className="fas fa-book-quran" />
+            <span>تعلیم قرآن</span>
+          </div>
+          
+          <div className="hero-floating-badge hero-floating-badge-2">
+            <i className="fas fa-graduation-cap" />
+            <span>مدرسان حرفه‌ای</span>
+          </div>
+          
+          <div className="hero-floating-badge hero-floating-badge-3">
+            <i className="fas fa-heart" />
+            <span>با عشق و علاقه</span>
+          </div>
         </div>
       </div>
 
